@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wavelength · sirreal play</title>
+  <meta name="theme-color" content="#1e1b2e">
+  <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/wavelength/wavelength.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <a href="/" class="back" data-t="back">← Home</a>
+      <h1 data-t="title">Wavelength</h1>
+      <div class="seg lang-seg"><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+    </header>
+    <section id="setup">
+      <div class="settings">
+        <div class="row"><span class="label" data-t="teamA">Team A</span><input class="name" id="name-a" maxlength="16"></div>
+        <div class="row"><span class="label" data-t="teamB">Team B</span><input class="name" id="name-b" maxlength="16"></div>
+        <div class="row"><span class="label" data-t="goal">Play to</span>
+          <div class="seg" id="goal-seg"><button data-v="5">5</button><button data-v="10">10</button><button data-v="15">15</button></div></div>
+        <p class="how" data-t="how"></p>
+      </div>
+      <button class="btn big" id="start" data-t="start" style="margin-top:16px">Start</button>
+    </section>
+
+    <section id="turn" hidden>
+      <div class="scorebar wl-score">
+        <div class="p" data-team="0" style="color:var(--p1)"><span class="dot" style="background:var(--p1)"></span><span class="nm"></span><span class="s"></span></div>
+        <div class="p" data-team="1" style="color:var(--p2)"><span class="dot" style="background:var(--p2)"></span><span class="nm"></span><span class="s"></span></div>
+      </div>
+      <div class="card tap">
+        <div class="big-icon">📡</div>
+        <h2 id="turn-title"></h2>
+        <p class="hint" data-t="pickGiver"></p>
+        <button class="btn" id="im-giver" data-t="imGiver">I'm giving the clue</button>
+      </div>
+    </section>
+
+    <section id="giver" hidden>
+      <p class="warn" data-t="secret"></p>
+      <svg class="dial board" id="giver-dial" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="ends"><span id="giver-left"></span><span id="giver-right"></span></div>
+      <p class="hint center" data-t="thinkClue"></p>
+      <div class="actions">
+        <button class="btn ghost" id="new-card" data-t="newCard">Different card</button>
+        <button class="btn" id="hide-target" data-t="hideTarget">Hide the target</button>
+      </div>
+    </section>
+
+    <section id="guess" hidden>
+      <div class="scorebar wl-score">
+        <div class="p" data-team="0" style="color:var(--p1)"><span class="dot" style="background:var(--p1)"></span><span class="nm"></span><span class="s"></span></div>
+        <div class="p" data-team="1" style="color:var(--p2)"><span class="dot" style="background:var(--p2)"></span><span class="nm"></span><span class="s"></span></div>
+      </div>
+      <p class="hint center" data-t="sayClue"></p>
+      <svg class="dial board drag" id="guess-dial" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="ends"><span id="guess-left"></span><span id="guess-right"></span></div>
+      <div class="nudge"><button class="icon-btn" data-nudge="-1">◀</button><button class="icon-btn" data-nudge="1">▶</button></div>
+      <button class="btn big" id="lock" data-t="lock">Lock in</button>
+    </section>
+
+    <section id="side" hidden>
+      <svg class="dial board" id="side-dial" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="ends"><span id="side-left"></span><span id="side-right"></span></div>
+      <p class="question" id="side-q"></p>
+      <div class="actions">
+        <button class="btn" data-side="left" data-t="left">◀ Left</button>
+        <button class="btn" data-side="right" data-t="right">Right ▶</button>
+      </div>
+    </section>
+
+    <section id="reveal" hidden>
+      <div class="scorebar wl-score">
+        <div class="p" data-team="0" style="color:var(--p1)"><span class="dot" style="background:var(--p1)"></span><span class="nm"></span><span class="s"></span></div>
+        <div class="p" data-team="1" style="color:var(--p2)"><span class="dot" style="background:var(--p2)"></span><span class="nm"></span><span class="s"></span></div>
+      </div>
+      <svg class="dial board" id="reveal-dial" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="ends"><span id="reveal-left"></span><span id="reveal-right"></span></div>
+      <p class="question" id="reveal-text"></p>
+      <h2 class="winner" id="winner"></h2>
+      <div class="actions">
+        <button class="btn ghost" data-action="setup" data-t="setup">Settings</button>
+        <button class="btn" id="next" data-t="next">Next round</button>
+        <button class="btn" id="again" data-t="newGame" hidden>New game</button>
+      </div>
+    </section>
+  </main>
+  <script src="/shared/common.js"></script>
+  <script src="/wavelength/app.js"></script>
+  <script src="/pwa.js"></script>
+</body>
+</html>

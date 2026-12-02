@@ -1,0 +1,13 @@
+.board { width: 100%; display: block; background: var(--panel); border-radius: 18px; }
+.dot { fill: var(--text); }
+.edge .hit { stroke: transparent; stroke-width: 44; stroke-linecap: round; cursor: pointer; }
+.edge .ln { stroke: #ffffff14; stroke-width: 10; stroke-linecap: round; pointer-events: none; }
+.edge:not(.taken):hover .ln { stroke: #ffffff40; }
+.edge.taken .hit { cursor: default; }
+.edge.p1 .ln { stroke: var(--p1); }
+.edge.p2 .ln { stroke: var(--p2); }
+.edge.last .ln { stroke-width: 14; }
+.box { fill: transparent; transition: fill .2s; }
+.box.p1 { fill: color-mix(in srgb, var(--p1) 45%, transparent); }
+.box.p2 { fill: color-mix(in srgb, var(--p2) 45%, transparent); }
+.scorebar .t { color: var(--muted); font-weight: 600; font-size: .8rem; }

@@ -1,0 +1,19 @@
+.stepper { display: flex; align-items: center; gap: 4px; background: #0003; border-radius: 999px; padding: 3px; }
+.stepper button { width: 40px; height: 36px; border-radius: 999px; background: var(--bg); font-size: 1.3rem; }
+.stepper span { min-width: 36px; text-align: center; font-weight: 800; font-size: 1.2rem; }
+.seg button:disabled { opacity: .3; }
+.names { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.name { background: var(--panel); border: 2px solid transparent; border-radius: 12px; padding: 10px 12px; color: var(--text); font: inherit; min-width: 0; }
+.name:focus { outline: none; border-color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.chip { background: var(--panel); padding: 8px 12px; border-radius: 999px; font-weight: 600; font-size: .95rem; }
+.chip.on { background: var(--accent); color: #fff; }
+.card { min-height: 60dvh; align-content: center; }
+.card.tap { cursor: pointer; background: linear-gradient(135deg, var(--violet), #c026d3); }
+.card.tap .hint { color: #fffc; }
+#pass-name, #first, #spy-names { font-size: 2.6rem; }
+#role-word, #end-word { font-size: clamp(2.2rem, 11vw, 4rem); line-height: 1.1; }
+#reveal { background: #14532d; }
+#reveal.is-spy { background: #7f1d1d; }
+.clock { font-size: 3.5rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.clock.done { color: #f87171; }

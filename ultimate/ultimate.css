@@ -1,0 +1,17 @@
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; aspect-ratio: 1; }
+.sb { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 4px; border-radius: 12px; background: var(--panel); opacity: .7; transition: opacity .15s, box-shadow .15s; }
+.sb.active { opacity: 1; box-shadow: 0 0 0 3px var(--accent); }
+.sb.done { opacity: .9; }
+.sb.winline { box-shadow: 0 0 0 4px #fff; }
+.c { min-width: 0; aspect-ratio: 1; border-radius: 6px; background: var(--bg); font-size: clamp(.9rem, 5vw, 1.6rem); font-weight: 900; line-height: 1; padding: 0; }
+.c.p1 { color: var(--p1); }
+.c.p2 { color: var(--p2); }
+.c.last { outline: 2px solid #fff8; }
+.big { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(3rem, 22vw, 7rem); font-weight: 900; pointer-events: none; }
+.big.p1, .big.p2 { background: #1e1b2ecc; border-radius: 12px; }
+.big.p1 { color: var(--p1); }
+.big.p2 { color: var(--p2); }
+.scorebar .sym { width: auto; height: auto; font-size: 1.3rem; font-weight: 900; }
+.rules { margin-top: 14px; background: var(--panel); border-radius: var(--radius); padding: 12px 14px; }
+.rules summary { font-weight: 700; cursor: pointer; }
+.rules .how { margin-top: 8px; }

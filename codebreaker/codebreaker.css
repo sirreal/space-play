@@ -1,0 +1,20 @@
+.pegs { display: flex; gap: 6px; }
+.peg { width: 30px; height: 30px; border-radius: 999px; padding: 0; flex: none; box-shadow: inset 0 -3px 0 #0003; }
+.peg.empty { background: #0004; box-shadow: inset 0 0 0 2px #ffffff22; }
+.big-pegs .peg { width: 44px; height: 44px; }
+.rows { display: grid; gap: 5px; margin-bottom: 12px; }
+.row-g { display: flex; align-items: center; gap: 10px; background: var(--panel); border-radius: 12px; padding: 6px 10px; }
+.row-g.future { opacity: .35; }
+.row-g.current { box-shadow: 0 0 0 2px var(--accent); }
+.row-g.current .peg { width: 36px; height: 36px; }
+.num { width: 1.4em; color: var(--muted); font-size: .85rem; text-align: right; }
+.fb { margin-left: auto; display: grid; gap: 3px; }
+.fb i { width: 11px; height: 11px; border-radius: 999px; background: #0004; }
+.fb i.x { background: #fff; }
+.fb i.n { background: transparent; box-shadow: inset 0 0 0 2px #fff; }
+.controls { position: sticky; bottom: 0; background: var(--bg); padding: 8px 0 max(10px, env(safe-area-inset-bottom)); }
+.palette { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 8px 0; }
+.palette .peg { width: 46px; height: 46px; }
+.controls .actions { margin-top: 6px; }
+#result { margin-top: 8px; }
+.card .pegs { justify-content: center; }

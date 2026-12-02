@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Charades · sirreal play</title>
+  <meta name="theme-color" content="#1e1b2e">
+  <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/charades/charades.css">
+</head>
+<body>
+  <!-- Category picker and settings -->
+  <section id="home" class="screen active">
+    <div class="wrap">
+      <header class="top">
+        <a href="/" class="back" data-t="back">← Home</a>
+        <h1 data-t="title">Charades</h1>
+      </header>
+
+      <div class="settings">
+        <div class="row">
+          <span class="label" data-t="words">Words</span>
+          <div class="seg" id="lang-seg">
+            <button data-lang="en">English</button>
+            <button data-lang="es">Español</button>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label" data-t="time">Time</span>
+          <div class="seg" id="time-seg">
+            <button data-time="30">30s</button>
+            <button data-time="60">60s</button>
+            <button data-time="90">90s</button>
+            <button data-time="120">2m</button>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label" data-t="controls">Controls</span>
+          <div class="seg" id="mode-seg">
+            <button data-mode="tilt" data-t="tilt">Tilt</button>
+            <button data-mode="tap" data-t="tap">Tap</button>
+          </div>
+          <button class="icon-btn sound-btn" type="button" aria-label="Sound"></button>
+        </div>
+        <p class="how" id="how"></p>
+      </div>
+
+      <h2 class="pick" data-t="pick">Pick a category</h2>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <!-- Waiting for the phone to reach the forehead, or for a tap -->
+  <section id="ready" class="screen game-screen">
+    <button class="close" data-action="quit" aria-label="Close">✕</button>
+    <div class="center">
+      <div class="ready-icon">📱</div>
+      <p class="ready-text" id="ready-text"></p>
+      <p class="ready-sub" id="ready-sub"></p>
+    </div>
+  </section>
+
+  <section id="countdown" class="screen game-screen">
+    <div class="center"><div class="count" id="count">3</div></div>
+  </section>
+
+  <section id="play" class="screen game-screen">
+    <div class="timer" id="timer">60</div>
+    <button class="close" data-action="quit" aria-label="Close">✕</button>
+    <div class="word-box"><div class="word" id="word"></div></div>
+    <div class="tap-zones" id="tap-zones">
+      <button class="zone pass" data-answer="pass">✗ <span data-t="pass">Pass</span></button>
+      <button class="zone ok" data-answer="ok">✓ <span data-t="correct">Correct!</span></button>
+    </div>
+    <div class="flash" id="flash"></div>
+  </section>
+
+  <section id="results" class="screen">
+    <div class="wrap">
+      <p class="times-up" data-t="timesUp">Time's up!</p>
+      <h1 class="score" id="score"></h1>
+      <p class="note" data-t="fixHint">Tap a word to fix it.</p>
+      <ul class="result-list" id="result-list"></ul>
+      <div class="result-actions">
+        <button class="btn" id="again-btn" data-t="again">Play again</button>
+        <button class="btn ghost" id="cats-btn" data-t="categories">Categories</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="/shared/common.js"></script>
+  <script src="/charades/words.js"></script>
+  <script src="/charades/app.js"></script>
+  <script src="/pwa.js"></script>
+</body>
+</html>

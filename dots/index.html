@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dots and Boxes · sirreal play</title>
+  <meta name="theme-color" content="#1e1b2e">
+  <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/dots/dots.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <a href="/" class="back" data-t="back">← Home</a>
+      <h1 data-t="title">Dots and Boxes</h1>
+      <div class="seg lang-seg"><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+    </header>
+    <div class="scorebar">
+      <div class="p" id="p1" style="color:var(--p1)"><span class="dot" style="background:var(--p1)"></span><span data-t="p1"></span><small class="t">🏆<span id="t1"></span></small><span class="s" id="s1"></span></div>
+      <div class="p" id="p2" style="color:var(--p2)"><span class="dot" style="background:var(--p2)"></span><span data-t="p2"></span><small class="t">🏆<span id="t2"></span></small><span class="s" id="s2"></span></div>
+    </div>
+    <p class="status" id="status"></p>
+    <svg class="board" id="board" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="actions">
+      <button class="btn ghost" id="undo" data-t="undo">Undo</button>
+      <button class="btn" id="new" data-t="newGame">New game</button>
+    </div>
+    <div class="settings" style="margin-top:14px">
+      <div class="row"><span class="label" data-t="size">Size</span>
+        <div class="seg" id="size-seg"><button data-n="3">3×3</button><button data-n="4">4×4</button><button data-n="5">5×5</button><button data-n="6">6×6</button></div></div>
+      <p class="how" data-t="how"></p>
+    </div>
+  </main>
+  <script src="/shared/common.js"></script>
+  <script src="/dots/app.js"></script>
+  <script src="/pwa.js"></script>
+</body>
+</html>

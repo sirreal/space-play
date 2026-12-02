@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Connect Four · sirreal play</title>
+  <meta name="theme-color" content="#1e1b2e">
+  <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/connect4/connect4.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <a href="/" class="back" data-t="back">← Home</a>
+      <h1 data-t="title">Connect Four</h1>
+      <div class="seg lang-seg"><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+    </header>
+    <div class="scorebar">
+      <div class="p" id="p1" style="color:var(--p1)"><span class="dot" style="background:var(--p1)"></span><span data-t="p1"></span><span class="s" id="s1"></span></div>
+      <div class="p" id="p2" style="color:var(--p2)"><span class="dot" style="background:var(--p2)"></span><span data-t="p2"></span><span class="s" id="s2"></span></div>
+    </div>
+    <p class="status" id="status"></p>
+    <div class="board" id="board"></div>
+    <div class="actions">
+      <button class="btn ghost" id="undo" data-t="undo">Undo</button>
+      <button class="btn" id="new" data-t="newGame">New game</button>
+    </div>
+    <p class="how" data-t="how" style="margin-top:14px"></p>
+  </main>
+  <script src="/shared/common.js"></script>
+  <script src="/connect4/app.js"></script>
+  <script src="/pwa.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spy · sirreal play</title>
+  <meta name="theme-color" content="#1e1b2e">
+  <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/spy/spy.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <a href="/" class="back" data-t="back">← Home</a>
+      <h1 data-t="title">Spy</h1>
+      <div class="seg lang-seg"><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+    </header>
+    <section id="setup">
+      <div class="settings">
+        <div class="row"><span class="label" data-t="players">Players</span>
+          <div class="stepper"><button id="pminus">−</button><span id="pcount">4</span><button id="pplus">+</button></div></div>
+        <div class="row"><span class="label" data-t="spies">Spies</span>
+          <div class="seg" id="spy-seg"><button data-n="1">1</button><button data-n="2">2</button></div></div>
+        <div class="row"><span class="label" data-t="timer">Timer</span>
+          <div class="seg" id="time-seg"><button data-m="0">∞</button><button data-m="3">3m</button><button data-m="5">5m</button><button data-m="8">8m</button></div></div>
+        <div class="row"><span class="label" data-t="hint">Spy sees</span>
+          <div class="seg" id="hint-seg"><button data-h="cat" data-t="hintCat">Category</button><button data-h="none" data-t="hintNone">Nothing</button></div></div>
+        <p class="how" data-t="how"></p>
+      </div>
+      <h2 class="sub" data-t="names">Names</h2>
+      <div id="names" class="names"></div>
+      <h2 class="sub" data-t="category">Category</h2>
+      <div class="chips" id="cats"></div>
+      <button class="btn big" id="start" data-t="start">Start</button>
+    </section>
+
+    <section id="pass" class="card tap" hidden>
+      <p data-t="passTo">Pass the phone to</p>
+      <h2 id="pass-name"></h2>
+      <p class="hint" data-t="onlyYou"></p>
+      <span class="btn" data-t="tapSee">Tap to see your word</span>
+    </section>
+
+    <section id="reveal" class="card" hidden>
+      <p id="role-title"></p>
+      <h2 id="role-word"></h2>
+      <p id="role-sub" class="hint"></p>
+      <button class="btn" id="hide" data-t="hidePass">Hide and pass on</button>
+    </section>
+
+    <section id="play" class="card" hidden>
+      <p data-t="allSeen"></p>
+      <h2 id="first"></h2>
+      <div id="clock" class="clock"></div>
+      <p id="clock-note" class="hint"></p>
+      <button class="btn" id="reveal-spy" data-t="revealSpy">Reveal the spy</button>
+    </section>
+
+    <section id="end" class="card" hidden>
+      <p id="spy-label"></p>
+      <h2 id="spy-names"></h2>
+      <p data-t="wordWas"></p>
+      <h2 id="end-word" class="word"></h2>
+      <div class="actions">
+        <button class="btn" id="again" data-t="again">Play again</button>
+        <button class="btn ghost" id="to-setup" data-t="setup">Change settings</button>
+      </div>
+    </section>
+  </main>
+  <script src="/shared/common.js"></script>
+  <script src="/charades/words.js"></script>
+  <script src="/spy/app.js"></script>
+  <script src="/pwa.js"></script>
+</body>
+</html>

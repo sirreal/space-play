@@ -1,0 +1,11 @@
+.board {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 2.2%; padding: 3%;
+  background: #1d4ed8; border-radius: 18px; aspect-ratio: 7 / 6.1; box-shadow: 0 8px 24px #0006;
+}
+.cell { position: relative; border-radius: 999px; background: var(--bg); overflow: visible; cursor: pointer; }
+.disc { position: absolute; inset: 0; border-radius: 999px; animation: fall calc(.12s + var(--fall) * .05s) ease-in; z-index: 1; }
+.disc.p1 { background: var(--p1); box-shadow: inset 0 -4px 0 #0003; }
+.disc.p2 { background: var(--p2); box-shadow: inset 0 -4px 0 #0003; }
+@keyframes fall { from { transform: translateY(calc(var(--fall) * -115%)); } to { transform: none; } }
+.cell.win .disc { animation: none; outline: 4px solid #fff; outline-offset: -4px; }
+.board.over .cell:not(.win) .disc { opacity: .5; }

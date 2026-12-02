@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Codebreaker · sirreal play</title>
+  <meta name="theme-color" content="#1e1b2e">
+  <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/codebreaker/codebreaker.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <a href="/" class="back" data-t="back">← Home</a>
+      <h1 data-t="title">Codebreaker</h1>
+      <div class="seg lang-seg"><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+    </header>
+    <section id="setup">
+      <div class="settings">
+        <div class="row"><span class="label" data-t="mode">Mode</span>
+          <div class="seg" id="mode-seg"><button data-v="cpu" data-t="vsPhone">vs phone</button><button data-v="2p" data-t="twoP">2 players</button></div></div>
+        <div class="row"><span class="label" data-t="level">Level</span>
+          <div class="seg" id="level-seg"><button data-v="easy" data-t="easy">Easy</button><button data-v="normal" data-t="normal">Normal</button><button data-v="hard" data-t="hard">Hard</button></div></div>
+        <p class="how" id="level-info"></p>
+        <p class="how" data-t="how"></p>
+      </div>
+      <button class="btn big" id="start" data-t="start" style="margin-top:16px">Start</button>
+    </section>
+
+    <section id="maker" hidden>
+      <div class="card">
+        <h2 data-t="makerTitle">Code maker</h2>
+        <p class="hint" data-t="makerHow"></p>
+        <div class="pegs big-pegs" id="maker-slots"></div>
+        <div class="palette" id="maker-palette"></div>
+        <button class="btn" id="maker-done" data-t="hidePass">Hide and pass</button>
+      </div>
+    </section>
+
+    <section id="game" hidden>
+      <div id="rows" class="rows"></div>
+      <div id="play-controls" class="controls">
+        <p class="hint" id="left"></p>
+        <div class="palette" id="palette"></div>
+        <div class="actions">
+          <button class="btn ghost" id="clear" data-t="clear">Clear</button>
+          <button class="btn" id="check" data-t="check">Check</button>
+        </div>
+      </div>
+      <div id="result" class="card" hidden>
+        <h2 id="result-text"></h2>
+        <div class="pegs big-pegs" id="answer"></div>
+        <div class="actions">
+          <button class="btn" id="again" data-t="again">Play again</button>
+          <button class="btn ghost" id="to-setup" data-t="setup">Change settings</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/shared/common.js"></script>
+  <script src="/codebreaker/app.js"></script>
+  <script src="/pwa.js"></script>
+</body>
+</html>

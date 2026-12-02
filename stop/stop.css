@@ -1,0 +1,14 @@
+.head { display: flex; align-items: center; gap: 16px; }
+.letter {
+  width: 120px; height: 120px; border-radius: 28px; display: grid; place-items: center; flex: none;
+  background: linear-gradient(135deg, var(--violet), #c026d3); font-size: 5rem; font-weight: 900;
+}
+.letter.spin { animation: wob .12s infinite alternate; }
+@keyframes wob { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.clock { font-size: 3.2rem; font-weight: 900; font-variant-numeric: tabular-nums; flex: 1; text-align: right; }
+.clock.low { color: #f87171; }
+.banner { min-height: 1.4em; font-weight: 800; font-size: 1.3rem; color: #f87171; margin: 12px 0 4px; }
+.cat-list { margin: 0 0 16px; padding: 0; list-style: none; counter-reset: c; display: grid; gap: 6px; }
+.cat-list li { counter-increment: c; background: var(--panel); border-radius: 12px; padding: 12px 14px; font-weight: 700; font-size: 1.1rem; display: flex; gap: 12px; }
+.cat-list li::before { content: counter(c); color: var(--muted); min-width: 1.4em; }
+.btn.stop { background: #dc2626; font-size: 1.6rem; padding: 20px; }
