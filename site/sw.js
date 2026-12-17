@@ -1,5 +1,5 @@
 // Offline support: precache every file, then serve from cache and refresh in the background.
-const CACHE = 'play-v4';
+const CACHE = 'play-v5';
 const FILES = [
   '/',
   '/index.html',
@@ -49,6 +49,10 @@ const FILES = [
   '/telephone/index.html',
   '/telephone/telephone.css',
   '/telephone/app.js',
+  '/corpse/',
+  '/corpse/index.html',
+  '/corpse/corpse.css',
+  '/corpse/app.js',
 ];
 
 // Only keep real files. A redirect usually means the sign-in page, which must not replace a game file.
