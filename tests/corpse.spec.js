@@ -29,6 +29,11 @@ const guideInk = (page) =>
 test('two creatures, three players, three parts', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
+  // Save shares the file where the browser can share files, as Chrome on macOS can; without Web Share it downloads.
+  await page.addInitScript(() => {
+    delete Navigator.prototype.canShare;
+    delete Navigator.prototype.share;
+  });
   await page.goto('/corpse/');
   await page.click('#parts-seg button[data-v="3"]');
   await page.click('#creatures-seg button[data-v="2"]');
