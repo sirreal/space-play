@@ -1,7 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 
-const PAGES = ['/', '/charades/', '/spy/', '/stop/', '/connect4/', '/dots/', '/ultimate/', '/codebreaker/', '/wavelength/', '/telephone/'];
+const PAGES = ['/', '/charades/', '/spy/', '/stop/', '/connect4/', '/dots/', '/ultimate/', '/codebreaker/', '/wavelength/', '/telephone/', '/corpse/'];
 
 for (const path of PAGES) {
   test(`${path} loads without errors`, async ({ page }) => {

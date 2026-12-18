@@ -21,6 +21,6 @@ In `site/`:
 - `sw.js`: service worker. Precaches `FILES`; bump `CACHE` when adding or renaming files.
 - `pwa.js`, `manifest.webmanifest`, `icons/`: install support.
 - `_headers`: Spacefast response headers (`no-cache` on `sw.js`).
-- One folder per game: `charades/`, `spy/`, `stop/`, `connect4/`, `dots/`, `ultimate/`, `codebreaker/`, `wavelength/`, `telephone/`.
+- One folder per game: `charades/`, `spy/`, `stop/`, `connect4/`, `dots/`, `ultimate/`, `codebreaker/`, `wavelength/`, `telephone/`, `corpse/`.
 
 Hosted on [Spacefast](https://spacefast.com/) as the `sirreal-play` Space.

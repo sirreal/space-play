@@ -1,0 +1,47 @@
+.stepper { display: flex; align-items: center; gap: 4px; background: #0003; border-radius: 999px; padding: 3px; }
+.stepper button { width: 40px; height: 36px; border-radius: 999px; background: var(--bg); font-size: 1.3rem; }
+.stepper span { min-width: 36px; text-align: center; font-weight: 800; font-size: 1.2rem; }
+.names { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.name { background: var(--panel); border: 2px solid transparent; border-radius: 12px; padding: 10px 12px; color: var(--text); font: inherit; min-width: 0; }
+.name:focus { outline: none; border-color: var(--accent); }
+.center { text-align: center; }
+.big-icon { font-size: 3.5rem; line-height: 1; }
+.card.tap { cursor: pointer; background: linear-gradient(135deg, #059669, #4338ca); min-height: 60dvh; align-content: center; }
+.card.tap p { color: #fffd; }
+.card.tap .progress { font-size: .9rem; opacity: .8; }
+
+.draw-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.draw-head > div { flex: 1; font-size: 1.1rem; }
+.draw-head strong { font-size: 1.3rem; }
+.clock { font-weight: 900; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.clock.low { color: #f87171; }
+
+/* The guide strip and the drawing sheet sit flush, like one folded page. */
+.paper { border-radius: 14px; overflow: hidden; background: #fff; }
+.guide { display: block; width: 100%; aspect-ratio: 1000 / 80; border-bottom: 3px dashed #94a3b8; filter: saturate(.85); }
+.sheet { position: relative; }
+#canvas { display: block; width: 100%; aspect-ratio: 2 / 1; background: #fff; touch-action: none; }
+.fold { position: absolute; left: 0; right: 0; bottom: 0; height: 16%; border-top: 3px dashed #94a3b8; background: #6366f114; pointer-events: none; display: flex; align-items: flex-end; justify-content: flex-end; }
+.fold span { font-size: .7rem; color: #64748b; padding: 0 6px 3px; }
+.small-hint { margin: 8px 0 0; font-size: .88rem; color: var(--muted); }
+
+.tools { margin: 10px 0; display: grid; gap: 8px; }
+.colors { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.swatch { width: 36px; height: 36px; border-radius: 999px; border: 3px solid transparent; box-shadow: inset 0 0 0 2px #fff3; }
+.swatch.on { border-color: #fff; transform: scale(1.12); }
+.swatch.eraser { background: var(--panel); font-size: 1.1rem; }
+.tool-row { display: flex; gap: 8px; align-items: center; }
+.sizes { display: flex; gap: 6px; flex: 1; }
+.size { width: 42px; height: 38px; border-radius: 10px; background: var(--panel); display: grid; place-items: center; }
+.size.on { box-shadow: 0 0 0 2px var(--accent); }
+.size i { background: var(--text); border-radius: 999px; display: block; }
+.btn.small { padding: 9px 12px; font-size: .9rem; }
+
+.creature { display: grid; margin: 12px auto; max-width: min(100%, 56dvh); border-radius: 14px; overflow: hidden; background: #fff; }
+.creature img { width: 100%; display: block; animation: unfold .45s ease-out; transform-origin: top; }
+.creature .folded { aspect-ratio: 2 / 1; background: repeating-linear-gradient(135deg, #e2e8f0 0 14px, #cbd5e1 14px 28px); border-top: 3px dashed #94a3b8; }
+@keyframes unfold { from { transform: scaleY(0); opacity: 0; } to { transform: none; opacity: 1; } }
+.credits { text-align: center; color: var(--muted); font-size: .9rem; margin: 0 0 8px; }
+.actions.sticky { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0 max(10px, env(safe-area-inset-bottom)); margin: 0; }
+#reveal-end { flex-wrap: wrap; }
+#reveal-end .btn { flex: 1 1 40%; }
