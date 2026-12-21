@@ -67,12 +67,14 @@
   document.addEventListener('click', (e) => { if (e.target.closest('.sound-btn')) setSound(!soundOn); });
   window.addEventListener('storage', (e) => { if (e.key === SOUND_KEY) { soundOn = load(SOUND_KEY, true); renderSound(); } });
 
-  // "Made with Spacefast" footer at the end of the page's main column.
   const col = document.querySelector('.wrap');
   if (col && !document.querySelector('.made-with')) {
     const f = document.createElement('footer');
     f.className = 'made-with';
-    f.innerHTML = '<a href="https://spacefast.com/" rel="noopener"><img src="/made-with-spacefast.svg" alt="Made with Spacefast" width="221" height="18"></a>';
+    f.innerHTML = `
+      <a href="https://sirre.al/">sirre.al</a>
+      <a href="https://github.com/sirreal/space-play">GitHub</a>
+      <a href="https://spacefast.com/" rel="noopener"><img src="/made-with-spacefast.svg" alt="Made with Spacefast" width="196" height="16"></a>`;
     col.append(f);
   }
 

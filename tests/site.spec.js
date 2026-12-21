@@ -8,6 +8,12 @@ for (const path of PAGES) {
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(path);
+    const footer = page.locator('footer');
+    await expect(footer.getByRole('link', { name: 'sirre.al' })).toBeVisible();
+    await expect(footer.getByRole('link', { name: 'sirre.al' })).toHaveAttribute('href', 'https://sirre.al/');
+    await expect(footer.getByRole('link', { name: 'GitHub' })).toBeVisible();
+    await expect(footer.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/sirreal/space-play');
+    await expect(footer.getByRole('link', { name: 'Made with Spacefast' })).toHaveAttribute('href', 'https://spacefast.com/');
     await expect(page.locator('.made-with img')).toBeVisible();
     await expect(page.locator('.sound-btn')).toBeVisible();
     expect(errors).toEqual([]);
