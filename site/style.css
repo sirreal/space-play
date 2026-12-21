@@ -92,4 +92,6 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .made-with { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; margin-top: 36px; }
 .made-with a { display: inline-block; padding: 8px; opacity: .6; transition: opacity .15s; }
 .made-with a:hover, .made-with a:focus-visible { opacity: 1; }
+.made-with .github { display: inline-flex; align-items: center; gap: 5px; }
+.github svg { fill: #fff; }
 .made-with img { display: block; }

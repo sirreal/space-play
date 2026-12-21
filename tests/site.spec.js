@@ -11,8 +11,10 @@ for (const path of PAGES) {
     const footer = page.locator('footer');
     await expect(footer.getByRole('link', { name: 'sirre.al' })).toBeVisible();
     await expect(footer.getByRole('link', { name: 'sirre.al' })).toHaveAttribute('href', 'https://sirre.al/');
-    await expect(footer.getByRole('link', { name: 'GitHub' })).toBeVisible();
-    await expect(footer.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/sirreal/space-play');
+    const github = footer.getByRole('link', { name: 'GitHub', exact: true });
+    await expect(github).toBeVisible();
+    await expect(github).toHaveAttribute('href', 'https://github.com/sirreal/space-play');
+    await expect(github.locator('svg[aria-hidden=true]')).toBeVisible();
     await expect(footer.getByRole('link', { name: 'Made with Spacefast' })).toHaveAttribute('href', 'https://spacefast.com/');
     await expect(page.locator('.made-with img')).toBeVisible();
     await expect(page.locator('.sound-btn')).toBeVisible();
