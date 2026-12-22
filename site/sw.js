@@ -1,5 +1,5 @@
 // Offline support: precache every file, then serve from cache and refresh in the background.
-const CACHE = 'play-v5';
+const CACHE = 'play-v6';
 const FILES = [
   '/',
   '/index.html',
@@ -8,6 +8,7 @@ const FILES = [
   '/manifest.webmanifest',
   '/icon.svg',
   '/made-with-spacefast.svg',
+  '/octicons-mit.txt',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/apple-touch-icon.png',
